@@ -231,6 +231,8 @@ main { padding-bottom: var(--section); }
 }
 .hero__inner { position: relative; height: 100%; padding: 6% 6%; display: flex; flex-direction: column; justify-content: space-between; max-width: none; }
 .hero__title { display: flex; flex-direction: column; align-items: flex-end; font-weight: 400; }
+.hero__logo-box { display: block; width: 100%; aspect-ratio: 700 / 180; }
+.hero__logo { display: block; }
 .hero__logo img { width: 100%; filter: drop-shadow(0 4px 20px rgba(0,0,0,.5)); }
 .hero__studio {
   margin-top: 6px;
@@ -252,6 +254,7 @@ main { padding-bottom: var(--section); }
 .stat + .stat { border-left: 1px solid var(--line); }
 .stat__value { order: 2; font: 500 22px/1.1 var(--f-serif); font-variant-numeric: lining-nums; white-space: nowrap; }
 .stat__value small { font-size: .7em; }
+.stat__num { display: inline-block; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .stat__label { order: 1; font: 600 13px/1.3 var(--f-sans); color: var(--muted); }
 
 /* Портфолио — ровная сетка, одинаковые пропорции */
@@ -266,8 +269,9 @@ main { padding-bottom: var(--section); }
   border-radius: var(--radius);
   background: var(--dark);
 }
-.work img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.work:hover img { transform: scale(1.04); }
+.work picture { display: block; height: 100%; transition: transform .6s var(--ease); }
+.work img { width: 100%; height: 100%; object-fit: cover; }
+.work:hover picture { transform: scale(1.04); }
 .work:focus-visible { outline-offset: 2px; }
 
 /* Преимущества */
@@ -282,7 +286,10 @@ main { padding-bottom: var(--section); }
 .feature__title { font: 500 var(--fs-h3)/1.15 var(--f-serif); }
 
 /* О мастере */
-.about { align-items: center; row-gap: 24px; }
+.about-section { position: relative; overflow-x: clip; }
+.about__word { display: none; }
+.about { position: relative; z-index: 1; align-items: center; row-gap: 24px; }
+.about__name { font-size: calc(var(--fs-h2) * 1.2); }
 .about__text { grid-column: 1 / span 7; }
 .about__text .h2 { margin: 12px 0 16px; }
 .about__text .lead { font-size: var(--fs-body); }
@@ -462,6 +469,20 @@ body.lb-open { overflow: hidden; }
   .section-head { margin-bottom: 48px; }
   .works-grid { gap: var(--gap); }
 
+  /* огромное контурное слово за фото */
+  .about__word {
+    display: block;
+    position: absolute; left: 4vw; top: 50%; z-index: 0;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font: 500 clamp(160px, 17vw, 380px)/1 var(--f-serif);
+    letter-spacing: -.01em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line);
+    pointer-events: none;
+    user-select: none;
+  }
+  .about__word span { display: inline-block; will-change: transform; }
   .about__text { grid-column: 1 / span 6; }
   .about__text .h2 { margin: 16px 0 28px; }
   .about__text .lead { max-width: 30ch; }
@@ -488,6 +509,12 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 1600px) {
   :root { --fs-h2: 72px; --fs-h1: 88px; }
 }
+
+/* ---------- Эффекты ПК (html.fx ставит js/desktop.js) ---------- */
+/* логотип становится фиксированным слоем и уезжает в шапку (z-index выше шапки) */
+.fx.has-flying-logo .hero__logo { position: fixed; z-index: 60; pointer-events: none; will-change: transform; }
+.fx.has-flying-logo .header__logo img { opacity: 0; }
+.fx .work img { will-change: transform; }
 
 /* ---------- 7. Появление блоков: fade + 20px, 0.6s, один раз ---------- */
 @media (prefers-reduced-motion: no-preference) {

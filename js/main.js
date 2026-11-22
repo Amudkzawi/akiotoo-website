@@ -29,29 +29,43 @@
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
-  function workCard(w, i, extra) {
+  var W = 'assets/works/';
+  function full(w) { return w.id ? { avif: W + w.id + '-full.avif', webp: W + w.id + '-full.webp' } : { webp: w.src }; }
+
+  function workCard(w, i, extra, sizes) {
     var a = document.createElement('a');
     a.className = 'work' + (extra ? ' is-extra' : '');
-    a.href = w.src;
+    a.href = full(w).webp;
     a.dataset.index = i;
     a.setAttribute('aria-label', 'Открыть: ' + (w.alt || 'работа ' + pad(i + 1)));
-    a.innerHTML = '<img src="' + esc(w.src) + '" alt="' + esc(w.alt) + '" width="1000" height="1250" loading="lazy" decoding="async">';
+    var alt = esc(w.alt);
+    if (w.id) {
+      var b = W + w.id;
+      a.innerHTML = '<picture>' +
+        '<source type="image/avif" srcset="' + b + '-600.avif 600w, ' + b + '-1200.avif 1200w" sizes="' + sizes + '">' +
+        '<img src="' + b + '-600.webp" srcset="' + b + '-600.webp 600w, ' + b + '-1200.webp 1200w" sizes="' + sizes +
+        '" width="600" height="750" alt="' + alt + '" loading="lazy" decoding="async"></picture>';
+    } else {
+      a.innerHTML = '<picture><img src="' + esc(w.src) + '" width="600" height="750" alt="' + alt + '" loading="lazy" decoding="async"></picture>';
+    }
     return a;
   }
 
   var homeGrid = $('[data-works-home]');
   if (homeGrid) {
-    var n = Math.min(cfg.homeWorks || 6, works.length);
+    var n = Math.min(cfg.homeWorks || 3, works.length);
     var nMob = cfg.homeWorksMobile || 3;
     works.slice(0, n).forEach(function (w, i) {
-      homeGrid.appendChild(workCard(w, i, i >= nMob));
+      homeGrid.appendChild(workCard(w, i, i >= nMob, '(min-width: 1320px) 411px, 33vw'));
     });
   }
   var allGrid = $('[data-works-grid]');
-  if (allGrid) works.forEach(function (w, i) { allGrid.appendChild(workCard(w, i, false)); });
+  if (allGrid) works.forEach(function (w, i) {
+    allGrid.appendChild(workCard(w, i, false, '(min-width: 1320px) 302px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'));
+  });
 
   /* ---------- Лайтбокс ---------- */
-  var lb, lbImg, lbCount, lbIndex = 0, lastFocus = null;
+  var lb, lbImg, lbSrc, lbCount, lbIndex = 0, lastFocus = null;
   var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cross = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 
@@ -63,12 +77,13 @@
     lb.setAttribute('aria-label', 'Просмотр работы');
     lb.innerHTML =
       '<span class="lightbox__count"></span>' +
-      '<figure class="lightbox__figure"><img class="lightbox__img" alt=""></figure>' +
+      '<figure class="lightbox__figure"><picture><source type="image/avif"><img class="lightbox__img" alt=""></picture></figure>' +
       '<button class="lightbox__btn lightbox__close" type="button" aria-label="Закрыть">' + cross + '</button>' +
       '<button class="lightbox__btn lightbox__prev" type="button" aria-label="Предыдущая">' + arrow + '</button>' +
       '<button class="lightbox__btn lightbox__next" type="button" aria-label="Следующая">' + arrow + '</button>';
     document.body.appendChild(lb);
     lbImg = $('.lightbox__img', lb);
+    lbSrc = $('source', lb);
     lbCount = $('.lightbox__count', lb);
     $('.lightbox__close', lb).addEventListener('click', closeLightbox);
     $('.lightbox__prev', lb).addEventListener('click', function () { show(lbIndex - 1); });
@@ -90,7 +105,9 @@
     var w = works[lbIndex];
     lbImg.style.opacity = 0;
     lbImg.onload = function () { lbImg.style.opacity = 1; };
-    lbImg.src = w.src;
+    var f = full(w);
+    if (f.avif) lbSrc.srcset = f.avif; else lbSrc.removeAttribute('srcset');
+    lbImg.src = f.webp;
     lbImg.alt = w.alt || '';
     lbCount.textContent = pad(lbIndex + 1) + ' / ' + pad(works.length);
   }
@@ -188,24 +205,44 @@
     reveal.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- Параллакс баннера (только ПК, без reduced-motion) ---------- */
-  var hero = $('.hero');
-  var layers = $$('.hero [data-speed]');
-  var desk = window.matchMedia('(min-width: 1024px) and (hover: hover)');
-  if (hero && layers.length && !reduceMotion) {
-    var ticking = false;
-    var update = function () {
-      ticking = false;
-      if (!desk.matches) { layers.forEach(function (l) { l.style.transform = ''; }); return; }
-      var y = window.scrollY;
-      if (y > hero.offsetTop + hero.offsetHeight) return;
-      layers.forEach(function (l) {
-        l.style.transform = 'translate3d(0,' + (y * (parseFloat(l.dataset.speed) || 0)).toFixed(1) + 'px,0)';
-      });
+  /* ---------- Цифры считаются от нуля при появлении (все устройства) ---------- */
+  var nums = $$('[data-count]');
+  if (nums.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var countUp = function (el) {
+      var end = parseInt(el.dataset.count, 10) || 0, t0 = null, dur = end > 100 ? 1800 : 1100;
+      var step = function (t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     };
-    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) {
+      // ширина под итоговое число — чтобы «+» и подпись не прыгали
+      el.style.minWidth = el.getBoundingClientRect().width + 'px';
+      el.textContent = '0';
+      cio.observe(el);
+    });
   }
+
+  /* ---------- Эффекты ПК: GSAP + ScrollTrigger (свои копии), грузятся после загрузки страницы ---------- */
+  var desk = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  var fxStarted = false;
+  function startFx() {
+    if (fxStarted || !desk.matches || reduceMotion) return;
+    fxStarted = true;
+    loadScript('js/vendor/gsap.min.js')
+      .then(function () { return Promise.all([loadScript('js/vendor/ScrollTrigger.min.js'), loadScript('js/desktop.js')]); })
+      .then(function () { if (window.AKIOTOO_FX) window.AKIOTOO_FX.init(); })
+      .catch(function () { /* без эффектов сайт работает как обычно */ });
+  }
+  if (document.readyState === 'complete') startFx();
+  else window.addEventListener('load', startFx);
+  if (desk.addEventListener) desk.addEventListener('change', function () { if (document.readyState === 'complete') startFx(); });
 })();

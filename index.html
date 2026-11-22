@@ -89,10 +89,13 @@
 
       <div class="hero__inner container">
         <h1 class="hero__title">
-          <picture class="hero__logo">
-            <source type="image/avif" srcset="assets/img/logo-700.avif 700w, assets/img/logo-1400.avif 1400w" sizes="(min-width: 1024px) 46vw, 88vw">
-            <img src="assets/img/logo-700.webp" srcset="assets/img/logo-700.webp 700w, assets/img/logo-1400.webp 1400w" sizes="(min-width: 1024px) 46vw, 88vw" width="700" height="180" alt="AKIOTOO">
-          </picture>
+          <!-- .hero__logo-box держит место; на ПК сам логотип при скролле уменьшается и уезжает в шапку -->
+          <span class="hero__logo-box">
+            <picture class="hero__logo" data-flying-logo>
+              <source type="image/avif" srcset="assets/img/logo-700.avif 700w, assets/img/logo-1400.avif 1400w" sizes="(min-width: 1024px) 46vw, 88vw">
+              <img src="assets/img/logo-700.webp" srcset="assets/img/logo-700.webp 700w, assets/img/logo-1400.webp 1400w" sizes="(min-width: 1024px) 46vw, 88vw" width="700" height="180" alt="AKIOTOO">
+            </picture>
+          </span>
           <span class="hero__studio">Тату студия</span>
           <span class="hero__city">
             <span class="sr-only">в Костанае</span>
@@ -116,8 +119,8 @@
     <section class="stats" aria-label="Студия в цифрах">
       <div class="container">
         <ul class="stats__list" data-reveal>
-          <li class="stat"><span class="stat__value">5+ <small>лет</small></span><span class="stat__label">опыта</span></li>
-          <li class="stat"><span class="stat__value">3500+</span><span class="stat__label">работ сделано</span></li>
+          <li class="stat"><span class="stat__value"><span class="stat__num" data-count="5">5</span>+ <small>лет</small></span><span class="stat__label">опыта</span></li>
+          <li class="stat"><span class="stat__value"><span class="stat__num" data-count="3500">3500</span>+</span><span class="stat__label">работ сделано</span></li>
           <li class="stat"><span class="stat__value">0 ₸</span><span class="stat__label">консультация</span></li>
         </ul>
       </div>
@@ -166,18 +169,19 @@
     </section>
 
     <!-- ============ О МАСТЕРЕ ============ -->
-    <section class="section" id="master" aria-labelledby="master-title">
+    <section class="section about-section" id="master" aria-labelledby="master-title">
+      <div class="about__word" aria-hidden="true"><span>PAVEL GHOST</span></div>
       <div class="container grid about">
         <div class="about__text" data-reveal>
-          <p class="kicker">03 — Мастер</p>
-          <h2 class="h2" id="master-title">О мастере</h2>
+          <p class="kicker">03 — О мастере</p>
+          <h2 class="h2 about__name" id="master-title">Pavel Ghost</h2>
           <p class="lead">Татуировщик в&nbsp;Костанае с&nbsp;опытом более 5&nbsp;лет. Создаю индивидуальные эскизы во&nbsp;всех стилях</p>
           <a class="btn about__cta" data-wa href="#"><svg aria-hidden="true"><use href="#i-wa"/></svg>Записаться</a>
         </div>
-        <figure class="about__photo" data-reveal>
+        <figure class="about__photo" data-parallax-photo>
           <picture>
             <source type="image/avif" srcset="assets/img/master-600.avif 600w, assets/img/master-900.avif 900w" sizes="(min-width: 1024px) 34vw, 42vw">
-            <img src="assets/img/master-600.webp" srcset="assets/img/master-600.webp 600w, assets/img/master-900.webp 900w" sizes="(min-width: 1024px) 34vw, 42vw" width="600" height="628" alt="Мастер AKIOTOO за работой" loading="lazy" decoding="async">
+            <img src="assets/img/master-600.webp" srcset="assets/img/master-600.webp 600w, assets/img/master-900.webp 900w" sizes="(min-width: 1024px) 34vw, 42vw" width="600" height="628" alt="Pavel Ghost — мастер AKIOTOO — за работой" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>

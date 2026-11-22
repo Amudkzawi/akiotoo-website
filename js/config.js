@@ -27,23 +27,22 @@ window.AKIOTOO_CONFIG = {
     zoom: 17
   },
 
-  /* Работы. Чтобы заменить заглушку — положите фото с тем же именем
-     в assets/works/ (WebP, ~1000×1250, вертикальное 4:5).
-     Чтобы добавить работу — допишите строку. Первые работы идут на главную. */
+  /* Работы — показываются строго в этом порядке.
+     id — имя файлов в assets/works/: для каждой работы 6 файлов (4:5)
+       work-01-600.avif / .webp    превью 600×750
+       work-01-1200.avif / .webp   превью 1200×1500
+       work-01-full.avif / .webp   для лайтбокса (до 1600 по ширине)
+     Можно добавить и одной картинкой без размеров: { src: 'assets/works/foto.webp', alt: '…' } */
   works: [
-    { src: 'assets/works/work-01.webp', alt: 'Работа AKIOTOO 01' },
-    { src: 'assets/works/work-02.webp', alt: 'Работа AKIOTOO 02' },
-    { src: 'assets/works/work-03.webp', alt: 'Работа AKIOTOO 03' },
-    { src: 'assets/works/work-04.webp', alt: 'Работа AKIOTOO 04' },
-    { src: 'assets/works/work-05.webp', alt: 'Работа AKIOTOO 05' },
-    { src: 'assets/works/work-06.webp', alt: 'Работа AKIOTOO 06' },
-    { src: 'assets/works/work-07.webp', alt: 'Работа AKIOTOO 07' },
-    { src: 'assets/works/work-08.webp', alt: 'Работа AKIOTOO 08' },
-    { src: 'assets/works/work-09.webp', alt: 'Работа AKIOTOO 09' },
-    { src: 'assets/works/work-10.webp', alt: 'Работа AKIOTOO 10' },
-    { src: 'assets/works/work-11.webp', alt: 'Работа AKIOTOO 11' },
-    { src: 'assets/works/work-12.webp', alt: 'Работа AKIOTOO 12' }
+    { id: 'work-01', alt: 'Татуировка крысы на руке — блэкворк' },
+    { id: 'work-02', alt: 'Графичная татуировка на рёбрах и животе' },
+    { id: 'work-03', alt: 'Орнаментальная татуировка на бедре' },
+    { id: 'work-04', alt: 'Блэкворк-рукав с когтями на руке' },
+    { id: 'work-05', alt: 'Татуировка змеи на плече и руке' },
+    { id: 'work-06', alt: 'Мотылёк с маской — татуировка на шее' },
+    { id: 'work-07', alt: 'Каллиграфический леттеринг на предплечье' },
+    { id: 'work-08', alt: 'Татуировка на груди — существо с глазом' }
   ],
-  homeWorks: 6, // сколько работ на главной (планшет и ПК — сетка 3×2)
-  homeWorksMobile: 3 // сколько из них видно на телефоне (по макету — 3)
+  homeWorks: 3, // сколько первых работ на главной
+  homeWorksMobile: 3 // сколько из них видно на телефоне
 };
