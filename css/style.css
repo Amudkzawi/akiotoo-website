@@ -90,7 +90,7 @@ html { -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0;
-  background: var(--bg);
+  background: transparent; /* фон даёт html, чтобы под светлыми блоками был виден узор */
   color: var(--text);
   font: 400 var(--fs-body)/1.6 var(--f-sans);
   -webkit-font-smoothing: antialiased;
@@ -592,13 +592,36 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
 .ig-count__arrow { transition: transform .3s var(--ease); }
 .ig-count:hover .ig-count__arrow { transform: translateX(4px); }
 .reviews__track {
+  align-items: stretch;
   display: grid; grid-auto-flow: column; grid-auto-columns: 72%;
   gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
   scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .reviews__track::-webkit-scrollbar { display: none; }
-.review { margin: 0; scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); }
-.review img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.review {
+  margin: 0; scroll-snap-align: start;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  padding: 24px 22px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  min-height: 100%;
+}
+.review__text { margin: 0; font: 500 19px/1.4 var(--f-serif); }
+.review__text p::before { content: '«'; }
+.review__text p::after { content: '»'; }
+.review__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; }
+.review__name { font-weight: 600; }
+.review__date { color: var(--muted); }
+.review__src {
+  margin-left: auto;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  padding: 2px 7px; border: 1px solid var(--line); border-radius: 2px; color: var(--muted);
+}
+.reviews__rating { margin: -8px 0 10px; font-size: 15px; color: var(--muted); }
+.reviews__score { font: 500 28px/1 var(--f-serif); color: var(--text); margin-right: 2px; }
+.reviews__all { display: flex; width: fit-content; margin-bottom: 32px; }
+.ig-count { display: flex; width: fit-content; }
 .reviews__nav { display: flex; gap: 8px; margin-top: 16px; }
 .reviews__btn svg { width: 20px; height: 20px; }
 
@@ -648,7 +671,9 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
   .step { display: block; padding: 28px 24px 32px 0; border-bottom: 0; border-top: 1px solid var(--line-strong); }
   .step + .step { padding-left: 24px; }
   .step__num { display: block; margin-bottom: 28px; }
-  .reviews__track { grid-auto-columns: calc((100% - 24px) / 3); }
+  .reviews__track { grid-auto-columns: calc((100% - 12px) / 2); }
+  .review { padding: 30px 28px 24px; }
+  .review__text { font-size: 21px; }
   .faq__q { font-size: 24px; }
   .final__links { gap: 36px; }
 }
@@ -697,3 +722,69 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
 /* цели касания ≥ 24px для текстовых ссылок в подвале и контактах */
 .footer__info a, .contacts__note a { display: inline-block; padding: 5px 0; }
 .footer__info p + p { margin-top: 2px; }
+
+/* ==========================================================================
+   Движение: узор на фоне, глубина, ступенчатое появление, живые мелочи
+   ========================================================================== */
+
+/* «Шипастый» узор из фона заказчика — едва заметные линии на светлых участках.
+   Подгружается после загрузки страницы (класс is-ready), медленно дрейфует. */
+.bg-pattern {
+  position: fixed; inset: -8%; z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.bg-pattern.is-ready { opacity: .06; }
+.bg-pattern__inner { position: absolute; inset: 0; background: center / cover no-repeat; }
+.bg-pattern.is-ready .bg-pattern__inner {
+  background-image: url(../assets/img/pattern.webp);
+  background-image: image-set(url(../assets/img/pattern.avif) type('image/avif'), url(../assets/img/pattern.webp) type('image/webp'));
+}
+:root[data-theme='dark'] .bg-pattern__inner { filter: invert(1); }
+
+/* ступенчатое появление элементов списков */
+.js [data-reveal][data-stagger] { opacity: 1; transform: none; }
+
+/* линия перед подписью раздела прорисовывается при появлении */
+.kicker::before {
+  content: ''; display: inline-block; vertical-align: middle;
+  width: 28px; height: 1px; margin: -2px 12px 0 0;
+  background: currentColor;
+  transform-origin: left;
+}
+
+/* на телефоне баннеру нужен запас сверху для параллакса */
+@media (max-width: 1023px) { .hero__media { inset: -14% 0 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bg-pattern__inner { animation: drift 46s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes drift {
+    from { transform: translate3d(-1.5%, -1%, 0) rotate(-1.2deg) scale(1.02); }
+    to   { transform: translate3d(1.5%, 1.5%, 0) rotate(1.2deg) scale(1.07); }
+  }
+
+  .js [data-stagger] > * {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity .6s var(--ease), transform .6s var(--ease);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .js [data-stagger].is-in > * { opacity: 1; transform: none; }
+
+  .js [data-reveal] .kicker::before, .js .kicker[data-reveal]::before { transform: scaleX(0); transition: transform .9s var(--ease) .25s; }
+  .js .is-in .kicker::before { transform: scaleX(1); }
+
+  /* логотип на первом экране чуть «дышит», рукописная строка изредка мерцает */
+  .hero__logo img { animation: float 7s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .hero__city svg { animation: flicker 6.5s steps(1) infinite 3s; }
+  @keyframes flicker {
+    0%, 90%, 92.5%, 95%, 100% { opacity: 1; }
+    91% { opacity: .35; }
+    94% { opacity: .6; }
+  }
+
+  /* карточки отзывов и работ слегка приподнимаются при наведении */
+  .review { transition: transform .4s var(--ease), border-color .4s; }
+  .review:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+}

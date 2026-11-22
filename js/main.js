@@ -222,6 +222,35 @@
     reveal.forEach(function (el) { rio.observe(el); });
   } else reveal.forEach(function (el) { el.classList.add('is-in'); });
 
+  /* ---------- Ступенчатое появление: порядковый номер детям ---------- */
+  $$('[data-stagger]').forEach(function (list) {
+    Array.prototype.forEach.call(list.children, function (el, i) { el.style.setProperty('--i', i); });
+  });
+
+  /* ---------- Узор на фоне: проявляется после загрузки страницы (не мешает первому экрану) ---------- */
+  var pattern = $('.bg-pattern');
+  if (pattern) {
+    var showPattern = function () { pattern.classList.add('is-ready'); };
+    if (document.readyState === 'complete') showPattern();
+    else window.addEventListener('load', showPattern);
+  }
+
+  /* ---------- Параллакс баннера на телефоне/планшете (на ПК — GSAP в desktop.js) ---------- */
+  var heroEl = $('.hero'), heroMedia = $('.hero__media');
+  var deskMQ = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  if (heroEl && heroMedia && !reduceMotion) {
+    var hTick = false;
+    var heroParallax = function () {
+      hTick = false;
+      if (deskMQ.matches) return;
+      var y = window.scrollY, h = heroEl.offsetTop + heroEl.offsetHeight;
+      if (y > h) return;
+      heroMedia.style.transform = 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0)';
+    };
+    window.addEventListener('scroll', function () { if (!hTick) { hTick = true; requestAnimationFrame(heroParallax); } }, { passive: true });
+    deskMQ.addEventListener && deskMQ.addEventListener('change', function (e) { if (e.matches) heroMedia.style.transform = ''; });
+  }
+
   /* ---------- Цифры считаются от нуля при появлении ---------- */
   var nums = $$('[data-count]');
   var fmt = function (n) { return n >= 1000 ? n.toLocaleString('ru-RU') : String(n); };

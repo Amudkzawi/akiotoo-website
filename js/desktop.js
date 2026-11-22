@@ -19,6 +19,7 @@
       works(gsap);
       expo(gsap);
       about(gsap);
+      depth(gsap);
 
       var refresh = function () { ScrollTrigger.refresh(); };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
@@ -102,6 +103,23 @@
         yPercent: 7, scale: 1.15, ease: 'none',
         scrollTrigger: { trigger: img.closest('.work'), start: 'top bottom', end: 'bottom top', scrub: true }
       });
+    });
+  }
+
+  /* ---------- Глубина: элементы с data-depth движутся со своей скоростью; узор фона — медленнее страницы ---------- */
+  function depth(gsap) {
+    $$('[data-depth]').forEach(function (el) {
+      var d = parseFloat(el.dataset.depth) || 0.3;
+      gsap.fromTo(el, { y: 90 * d }, {
+        y: -90 * d, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    });
+    var pat = $('.bg-pattern');
+    if (pat) gsap.to(pat, { yPercent: -6, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+    // подписи разделов чуть отстают от заголовков
+    $$('.section-head .kicker, .expo__head .h2, .final__title').forEach(function (el) {
+      gsap.fromTo(el, { y: 24 }, { y: -24, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
   }
 

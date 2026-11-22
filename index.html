@@ -73,7 +73,8 @@
       "streetAddress": "ул. Толстого, 52",
       "addressLocality": "Костанай",
       "addressRegion": "Костанайская область",
-      "addressCountry": "KZ"
+      "addressCountry": "KZ",
+      "postalCode": "110000"
     },
     "areaServed": {
       "@type": "City",
@@ -87,15 +88,18 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 53.21144,
-      "longitude": 63.63435
+      "latitude": 53.211555,
+      "longitude": 63.634466
     },
     "telephone": "+77052253097",
     "sameAs": [
       "https://www.instagram.com/akiotoo/",
       "https://t.me/akiotoo",
-      "https://www.instagram.com/akiotoo_sketch/"
-    ]
+      "https://www.instagram.com/akiotoo_sketch/",
+      "https://2gis.kz/kostanaj/firm/70000001081687128"
+    ],
+    "hasMap": "https://2gis.kz/kostanaj/firm/70000001081687128",
+    "openingHours": "Mo-Su 09:00-23:00"
   }</script>
   <script type="application/ld+json">{
     "@context": "https://schema.org",
@@ -106,15 +110,15 @@
         "name": "Сколько стоит тату?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Стоимость зависит от размера, детализации и места на теле. Точную цену мастер назовёт на бесплатной консультации — пришлите идею или референс и примерный размер."
+          "text": "Стоимость зависит от размера, детализации и места на теле. Точную цену назову на бесплатной консультации — пришли идею или референс и примерный размер."
         }
       },
       {
         "@type": "Question",
-        "name": "В каких стилях вы работаете?",
+        "name": "В каких стилях ты работаешь?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Основные стили — blackwork, графика, дарк-арт и леттеринг. Каждый эскиз рисуется индивидуально: мастер не копирует чужие работы и не повторяет свои."
+          "text": "Основные стили — blackwork, графика, дарк-арт и леттеринг. Каждый эскиз рисую индивидуально: не копирую чужие работы и не повторяю свои."
         }
       },
       {
@@ -130,7 +134,7 @@
         "name": "Сколько длится сеанс?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Небольшая татуировка обычно занимает 1–3 часа, крупная работа — целый день или несколько сеансов. Точное время мастер оценит на консультации по эскизу."
+          "text": "Небольшая татуировка обычно занимает 1–3 часа, крупная работа — целый день или несколько сеансов. Точное время скажу на консультации, когда будет готов эскиз."
         }
       },
       {
@@ -138,7 +142,7 @@
         "name": "Как ухаживать за тату после сеанса?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Первые 2–3 недели: аккуратно промывайте тату тёплой водой с мылом без отдушек, наносите тонкий слой заживляющего крема, не сдирайте корочки, не загорайте и не ходите в баню, сауну и бассейн. Подробную памятку мастер даст после сеанса."
+          "text": "Первые 2–3 недели: аккуратно промывай тату тёплой водой с мылом без отдушек, наноси тонкий слой заживляющего крема, не сдирай корочки, не загорай и не ходи в баню, сауну и бассейн. Подробную памятку дам после сеанса."
         }
       },
       {
@@ -146,7 +150,7 @@
         "name": "Как записаться на тату?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Напишите в WhatsApp или Telegram — консультация бесплатная. Обсудим идею, размер и место, мастер подготовит эскиз и предложит дату сеанса."
+          "text": "Напиши в Telegram или WhatsApp — консультация бесплатная. Обсудим идею, размер и место, я нарисую эскиз и предложу дату. Работаю ежедневно с 9:00 до 23:00 по предварительной записи."
         }
       }
     ]
@@ -154,6 +158,8 @@
   <!--/build:jsonld-->
 </head>
 <body class="page-home">
+  <!-- едва заметный «шипастый» узор на светлом фоне; проявляется после загрузки -->
+  <div class="bg-pattern" aria-hidden="true"><div class="bg-pattern__inner"></div></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-ig" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></g></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></g></symbol>
@@ -203,7 +209,7 @@
          .hero__media — параллакс/наезд при скролле (ПК); .hero__zoom — «отъезд» при входе.
          data-eye-* — точка трансформации (глаз волка) в долях кадра. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__media" data-speed="0.15">
+      <div class="hero__media" data-speed="0.3">
         <div class="hero__zoom" data-eye-desktop="0.3616,0.4307" data-eye-mobile="0.463,0.4028">
           <picture>
             <source type="image/avif" media="(max-width: 1023px)" srcset="assets/img/hero-m-800.avif 800w, assets/img/hero-m-1200.avif 1200w" sizes="100vw">
@@ -258,8 +264,8 @@
       <div class="container">
         <ul class="stats__list" data-reveal>
           <li class="stat"><span class="stat__value"><span class="stat__num" data-count="5">5</span>+ <small>лет</small></span><span class="stat__label">опыта</span></li>
-          <li class="stat"><span class="stat__value"><span class="stat__num" data-count="3500">3&nbsp;500</span>+</span><span class="stat__label">работ сделано</span></li>
-          <li class="stat"><span class="stat__value">0 ₸</span><span class="stat__label">консультация</span></li>
+          <li class="stat"><span class="stat__value"><span class="stat__num" data-count="3500">3&nbsp;500</span>+</span><span class="stat__label">татуировок сделано</span></li>
+          <li class="stat"><span class="stat__value">0 ₸</span><span class="stat__label">стоит консультация</span></li>
         </ul>
       </div>
     </section>
@@ -268,8 +274,7 @@
     <!-- ============ ПОРТФОЛИО-ВЫСТАВКА (тёмная) ============ -->
     <section class="expo" id="works" aria-labelledby="works-title">
       <header class="expo__head container" data-reveal>
-        <p class="kicker">Портфолио</p>
-        <h2 class="h2" id="works-title">Работы тату-мастера в&nbsp;Костанае</h2>
+        <h2 class="h2" id="works-title">Портфолио</h2>
       </header>
       <div class="expo__list">
 <!--build:expo-->
@@ -321,21 +326,21 @@
           <p class="kicker">Запись</p>
           <h2 class="h2" id="process-title">Как проходит запись на&nbsp;тату</h2>
         </header>
-        <ol class="steps" data-reveal>
+        <ol class="steps" data-reveal data-stagger>
           <li class="step">
-            <span class="step__num">01</span>
+            <span class="step__num" data-depth="0.6">01</span>
             <h3 class="step__title">Консультация</h3>
-            <p class="step__text">Бесплатно. Обсудим идею, размер и место.</p>
+            <p class="step__text">Бесплатно. Расскажи идею — обсудим размер, место и&nbsp;стиль.</p>
           </li>
           <li class="step">
-            <span class="step__num">02</span>
+            <span class="step__num" data-depth="0.6">02</span>
             <h3 class="step__title">Эскиз</h3>
-            <p class="step__text">Индивидуально под тебя.</p>
+            <p class="step__text">Рисую с&nbsp;нуля, только под тебя.</p>
           </li>
           <li class="step">
-            <span class="step__num">03</span>
+            <span class="step__num" data-depth="0.6">03</span>
             <h3 class="step__title">Сеанс</h3>
-            <p class="step__text">В удобную дату.</p>
+            <p class="step__text">В удобный день, ежедневно с&nbsp;9:00 до&nbsp;23:00.</p>
           </li>
         </ol>
       </div>
@@ -348,7 +353,7 @@
           <p class="kicker">Подход</p>
           <h2 class="h2" id="features-title">Почему выбирают AKIOTOO</h2>
         </header>
-        <ul class="features" data-reveal>
+        <ul class="features" data-reveal data-stagger>
           <li class="feature"><svg class="feature__icon" aria-hidden="true"><use href="#i-gem"/></svg><h3 class="feature__title">Индивидуальный эскиз</h3></li>
           <li class="feature"><svg class="feature__icon" aria-hidden="true"><use href="#i-layers"/></svg><h3 class="feature__title">Любой стиль</h3></li>
           <li class="feature"><svg class="feature__icon" aria-hidden="true"><use href="#i-shield"/></svg><h3 class="feature__title">Стерильность и&nbsp;безопасность</h3></li>
@@ -364,8 +369,8 @@
         <div class="about__text" data-reveal>
           <p class="kicker">Тату-мастер в Костанае</p>
           <h2 class="h2 about__name" id="master-title">Pavel Ghost</h2>
-          <p class="lead">Татуировщик в&nbsp;Костанае с&nbsp;опытом более 5&nbsp;лет. Создаю индивидуальные эскизы во&nbsp;всех стилях</p>
-          <p class="about__more">Основные направления — blackwork, графика, дарк-арт и&nbsp;леттеринг. Каждый эскиз рисую с&nbsp;нуля под человека и&nbsp;место на&nbsp;теле.</p>
+          <p class="lead">Тату-мастер в&nbsp;Костанае, опыт&nbsp;— больше 5&nbsp;лет. Каждый эскиз рисую с&nbsp;нуля, под человека и&nbsp;место на&nbsp;теле.</p>
+          <p class="about__more">Работаю в&nbsp;любом стиле, но&nbsp;ближе всего мне blackwork, графика, дарк-арт и&nbsp;леттеринг.</p>
           <a class="btn about__cta" data-book href="https://t.me/akiotoo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Записаться</a>
         </div>
         <figure class="about__photo" data-parallax-photo>
@@ -382,18 +387,45 @@
       <div class="container grid reviews">
         <div class="reviews__aside" data-reveal>
           <p class="kicker">Отзывы</p>
-          <h2 class="h2" id="reviews-title">Отзывы о&nbsp;тату-мастере</h2>
+          <h2 class="h2" id="reviews-title">Что говорят клиенты</h2>
+          <p class="reviews__rating"><span class="reviews__score" data-rating>5,0</span> в&nbsp;2GIS · <span data-rating-count>29</span> оценок</p>
+          <a class="link reviews__all" data-2gis-reviews href="https://2gis.kz/kostanaj/firm/70000001081687128/tab/reviews" target="_blank" rel="noopener">Все отзывы в&nbsp;2GIS <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="ig-count" data-ig href="https://www.instagram.com/akiotoo/" target="_blank" rel="noopener">
             <span class="ig-count__num"><span class="stat__num" data-count="4500">4&nbsp;500</span>+</span>
             <span class="ig-count__label"><svg aria-hidden="true"><use href="#i-ig"/></svg>подписчиков в&nbsp;Instagram <svg class="ig-count__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
           </a>
         </div>
         <div class="reviews__slider" data-reveal>
-          <div class="reviews__track" data-slider tabindex="0" role="region" aria-label="Скриншоты отзывов, листайте">
+          <div class="reviews__track" data-slider tabindex="0" role="region" aria-label="Отзывы клиентов из 2GIS, листайте">
 <!--build:reviews-->
-            <figure class="review"><img src="assets/reviews/review-01.webp" alt="Отзыв клиента о тату-мастере AKIOTOO" width="720" height="1080" loading="lazy" decoding="async"></figure>
-            <figure class="review"><img src="assets/reviews/review-02.webp" alt="Отзыв клиента о тату-мастере AKIOTOO" width="720" height="1080" loading="lazy" decoding="async"></figure>
-            <figure class="review"><img src="assets/reviews/review-03.webp" alt="Отзыв клиента о тату-мастере AKIOTOO" width="720" height="1080" loading="lazy" decoding="async"></figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Делал у Паши несколько тату и каждый раз оставался максимально доволен. Работы получаются реально очень крутые, всё аккуратно и со вкусом. Отдельно хочется отметить атмосферу в студии, у Паши очень приятная энергетика, рядом с ним комфортно и спокойно. Для меня это лучший мастер, все свои тату делаю только у него.</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">apathy</span><span class="review__date">24 сентября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Прекрасный тату-мастер, возвращался к нему за новыми тату много раз, делает топово, половину тела у него забил!</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">Андрей К</span><span class="review__date">24 сентября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Просто лучший в своём деле. Тот мастер, к которому хочется вернуться. Очень комфортный, можно говорить на любые темы и получить хорошую татуху.</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">Виктория Николаевна</span><span class="review__date">21 октября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Паша — мастер, к которому хочется вернуться не раз, он создаёт лучший комфорт для клиентов 🫶🏻 Поддержит любую тему для разговора, чтобы не было дискомфорта.</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">влада п</span><span class="review__date">24 сентября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Мастер своего дела, очень комфортно на сеансе, работы офигенные 🫶🏻 Советую!!</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">Alena bessarab</span><span class="review__date">24 сентября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Приятный парень, талантливый татуировщик. Стала постоянной клиенткой 🥺</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">Ekaterina</span><span class="review__date">24 сентября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote class="review__text"><p>Паша лучший, вернусь ещё не раз, вайб конкретно присутствует.</p></blockquote>
+              <figcaption class="review__meta"><span class="review__name">Илья Kush</span><span class="review__date">25 октября 2026</span><span class="review__src">2GIS</span></figcaption>
+            </figure>
 <!--/build:reviews-->
           </div>
           <div class="reviews__nav">
@@ -411,33 +443,33 @@
         <div class="faq__intro" data-reveal>
           <p class="kicker">Вопросы</p>
           <h2 class="h2" id="faq-title">Тату в&nbsp;Костанае: частые вопросы</h2>
-          <p>AKIOTOO — тату-студия в&nbsp;Костанае и&nbsp;мастер Pavel Ghost (Павел Гоуст). Делаем татуировки по&nbsp;индивидуальным эскизам в&nbsp;стилях blackwork, графика, дарк-арт и&nbsp;леттеринг — от&nbsp;небольших работ до&nbsp;крупных проектов.</p>
-          <p>Консультация бесплатная: напишите в&nbsp;WhatsApp или Telegram, расскажите идею — обсудим размер, место и&nbsp;стиль.</p>
+          <p>Я&nbsp;— Pavel Ghost (Павел Гоуст), тату-мастер студии AKIOTOO в&nbsp;Костанае. Делаю татуировки по&nbsp;индивидуальным эскизам в&nbsp;стилях blackwork, графика, дарк-арт и&nbsp;леттеринг&nbsp;— от&nbsp;небольших работ до&nbsp;крупных проектов.</p>
+          <p>Консультация бесплатная: напиши в&nbsp;Telegram или WhatsApp, расскажи идею&nbsp;— обсудим размер, место и&nbsp;стиль.</p>
         </div>
-        <div class="faq__list" data-reveal>
+        <div class="faq__list" data-reveal data-stagger>
           <details class="faq__item" data-faq>
             <summary class="faq__q">Сколько стоит тату?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="faq__a"><p>Стоимость зависит от&nbsp;размера, детализации и&nbsp;места на&nbsp;теле. <!--build:price--><!--/build:price-->Точную цену мастер назовёт на&nbsp;бесплатной консультации — пришлите идею или референс и&nbsp;примерный размер.</p></div>
+            <div class="faq__a"><p>Стоимость зависит от&nbsp;размера, детализации и&nbsp;места на&nbsp;теле. <!--build:price--><!--/build:price-->Точную цену назову на&nbsp;бесплатной консультации&nbsp;— пришли идею или референс и&nbsp;примерный размер.</p></div>
           </details>
           <details class="faq__item" data-faq>
-            <summary class="faq__q">В каких стилях вы работаете?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="faq__a"><p>Основные стили — blackwork, графика, дарк-арт и&nbsp;леттеринг. Каждый эскиз рисуется индивидуально: мастер не&nbsp;копирует чужие работы и&nbsp;не&nbsp;повторяет свои.</p></div>
+            <summary class="faq__q">В каких стилях ты работаешь?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__a"><p>Основные стили&nbsp;— blackwork, графика, дарк-арт и&nbsp;леттеринг. Каждый эскиз рисую индивидуально: не&nbsp;копирую чужие работы и&nbsp;не&nbsp;повторяю свои.</p></div>
           </details>
           <details class="faq__item" data-faq>
             <summary class="faq__q">Больно ли делать татуировку?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="faq__a"><p>Ощущения у&nbsp;всех разные и&nbsp;зависят от&nbsp;зоны: плечо, предплечье и&nbsp;бедро обычно переносятся легко, рёбра, шея, кисти и&nbsp;стопы — чувствительнее. Перед сеансом лучше выспаться и&nbsp;поесть, во&nbsp;время работы можно делать перерывы.</p></div>
+            <div class="faq__a"><p>Ощущения у&nbsp;всех разные и&nbsp;зависят от&nbsp;зоны: плечо, предплечье и&nbsp;бедро обычно переносятся легко, рёбра, шея, кисти и&nbsp;стопы&nbsp;— чувствительнее. Перед сеансом лучше выспаться и&nbsp;поесть, во&nbsp;время работы можно делать перерывы.</p></div>
           </details>
           <details class="faq__item" data-faq>
             <summary class="faq__q">Сколько длится сеанс?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="faq__a"><p>Небольшая татуировка обычно занимает 1–3 часа, крупная работа — целый день или несколько сеансов. Точное время мастер оценит на&nbsp;консультации по&nbsp;эскизу.</p></div>
+            <div class="faq__a"><p>Небольшая татуировка обычно занимает 1–3 часа, крупная работа&nbsp;— целый день или несколько сеансов. Точное время скажу на&nbsp;консультации, когда будет готов эскиз.</p></div>
           </details>
           <details class="faq__item" data-faq>
             <summary class="faq__q">Как ухаживать за&nbsp;тату после сеанса?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="faq__a"><p>Первые 2–3 недели: аккуратно промывайте тату тёплой водой с&nbsp;мылом без отдушек, наносите тонкий слой заживляющего крема, не&nbsp;сдирайте корочки, не&nbsp;загорайте и&nbsp;не&nbsp;ходите в&nbsp;баню, сауну и&nbsp;бассейн. Подробную памятку мастер даст после сеанса.</p></div>
+            <div class="faq__a"><p>Первые 2–3 недели: аккуратно промывай тату тёплой водой с&nbsp;мылом без отдушек, наноси тонкий слой заживляющего крема, не&nbsp;сдирай корочки, не&nbsp;загорай и&nbsp;не&nbsp;ходи в&nbsp;баню, сауну и&nbsp;бассейн. Подробную памятку дам после сеанса.</p></div>
           </details>
           <details class="faq__item" data-faq>
             <summary class="faq__q">Как записаться на&nbsp;тату?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <div class="faq__a"><p>Напишите в&nbsp;WhatsApp или Telegram — консультация бесплатная. Обсудим идею, размер и&nbsp;место, мастер подготовит эскиз и&nbsp;предложит дату сеанса.</p></div>
+            <div class="faq__a"><p>Напиши в&nbsp;Telegram или WhatsApp&nbsp;— консультация бесплатная. Обсудим идею, размер и&nbsp;место, я&nbsp;нарисую эскиз и&nbsp;предложу дату. Работаю ежедневно с&nbsp;9:00 до&nbsp;23:00 по&nbsp;предварительной записи.</p></div>
           </details>
         </div>
       </div>
@@ -450,10 +482,10 @@
           <p class="kicker">Контакты</p>
           <h2 class="h2" id="contacts-title">Адрес тату-студии</h2>
           <p class="contacts__address" data-address>г. Костанай, ул. Толстого, 52</p>
-          <p class="contacts__note"><span data-address-note>Работаем по записи</span> · <a class="link-inline" data-phone href="tel:+77052253097">+7 705 225 30 97</a></p>
+          <p class="contacts__note"><span data-address-note>Ежедневно 09:00–23:00, по предварительной записи</span> · <a class="link-inline" data-phone href="tel:+77052253097">+7 705 225 30 97</a></p>
           <div class="contacts__actions">
             <a class="btn" data-book href="https://t.me/akiotoo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tg"/></svg>Записаться</a>
-            <a class="btn btn--ghost" data-2gis href="https://2gis.kz/kostanay/search/%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B3%D0%BE%2052" target="_blank" rel="noopener">Открыть в 2GIS</a>
+            <a class="btn btn--ghost" data-2gis href="https://2gis.kz/kostanaj/firm/70000001081687128" target="_blank" rel="noopener">Открыть в 2GIS</a>
           </div>
         </div>
         <div class="map" data-map data-reveal role="region" aria-label="Карта"></div>

@@ -44,11 +44,13 @@ def load_config():
     cfg = {k: s(k) for k in [
         'siteUrl', 'whatsappNumber', 'phoneDisplay', 'whatsappText', 'telegram', 'instagram',
         'sketchInstagram', 'sketchHandle', 'address', 'street', 'city', 'region', 'addressNote',
-        'openingHours', 'priceRange', 'priceFrom', 'link', 'booking']}
+        'openingHours', 'priceRange', 'priceFrom', 'link', 'booking', 'postalCode',
+        'reviewsLink', 'rating', 'ratingCount']}
     cfg['lat'], cfg['lon'] = num('lat'), num('lon')
     cfg['manifest'] = boolean('manifest', True)
     cfg['works'] = re.findall(r"\{\s*id:\s*'([^']+)'\s*,\s*alt:\s*'([^']*)'\s*\}", src)
-    cfg['reviews'] = re.findall(r"\{\s*src:\s*'([^']+)'\s*,\s*alt:\s*'([^']*)'\s*\}", src)
+    # отзывы: { name: '…', date: '…', text: '…' } — апостроф внутри текста не используйте
+    cfg['reviews'] = re.findall(r"\{\s*name:\s*'([^']*)'\s*,\s*date:\s*'([^']*)'\s*,\s*text:\s*'([^']*)'\s*\}", src)
     if not cfg['siteUrl'].endswith('/'):
         cfg['siteUrl'] += '/'
     return cfg
@@ -119,9 +121,12 @@ def grid(cfg):
 
 def reviews(cfg):
     out = []
-    for src, alt in cfg['reviews']:
-        out.append(f'            <figure class="review"><img src="{src}" alt="{html.escape(alt, quote=True)}" '
-                   f'width="720" height="1080" loading="lazy" decoding="async"></figure>')
+    for name, date, text in cfg['reviews']:
+        out.append('            <figure class="review">\n'
+                   f'              <blockquote class="review__text"><p>{html.escape(text)}</p></blockquote>\n'
+                   f'              <figcaption class="review__meta"><span class="review__name">{html.escape(name)}</span>'
+                   f'<span class="review__date">{html.escape(date)}</span><span class="review__src">2GIS</span></figcaption>\n'
+                   '            </figure>')
     return '\n' + '\n'.join(out) + '\n'
 
 
@@ -157,6 +162,7 @@ def jsonld(cfg, page_html):
             'addressLocality': cfg['city'],
             'addressRegion': cfg['region'],
             'addressCountry': 'KZ',
+            'postalCode': cfg['postalCode'],
         },
         'areaServed': {'@type': 'City', 'name': cfg['city']},
         'employee': {'@type': 'Person', 'name': 'Pavel Ghost', 'alternateName': 'Павел Гоуст', 'jobTitle': 'Тату-мастер'},
@@ -204,6 +210,12 @@ def links(text, cfg):
         text = set_href(text, 'data-sketch', cfg['sketchInstagram'])
     if cfg['link']:
         text = set_href(text, 'data-2gis', cfg['link'])
+    if cfg['reviewsLink']:
+        text = set_href(text, 'data-2gis-reviews', cfg['reviewsLink'])
+    if cfg['rating']:
+        text = set_text(text, 'data-rating', cfg['rating'])
+    if cfg['ratingCount']:
+        text = set_text(text, 'data-rating-count', cfg['ratingCount'])
     digits = re.sub(r'\D', '', cfg['whatsappNumber'])
     if digits:
         text = set_href(text, 'data-phone', 'tel:+' + digits)
