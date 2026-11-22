@@ -89,8 +89,8 @@ def picture(base, alt, sizes, lazy=True, w=600, h=750):
     a = html.escape(alt, quote=True)
     load = ' loading="lazy"' if lazy else ''
     return (f'<picture>'
-            f'<source type="image/avif" srcset="{base}-600.avif 600w, {base}-1200.avif 1200w" sizes="{sizes}">'
-            f'<img src="{base}-600.webp" srcset="{base}-600.webp 600w, {base}-1200.webp 1200w" sizes="{sizes}" '
+            f'<source type="image/avif" srcset="{base}-600.avif 600w, {base}-900.avif 900w, {base}-1200.avif 1200w" sizes="{sizes}">'
+            f'<img src="{base}-600.webp" srcset="{base}-600.webp 600w, {base}-900.webp 900w, {base}-1200.webp 1200w" sizes="{sizes}" '
             f'width="{w}" height="{h}" alt="{a}"{load} decoding="async"></picture>')
 
 
@@ -99,7 +99,7 @@ def expo(cfg):
     for wid, alt in cfg['works']:
         base = 'assets/works/' + wid
         out.append('        <figure class="expo__frame">\n'
-                   '          <div class="expo__media">' + picture(base, alt, '(min-width: 1024px) 72vh, 100vw', w=1200, h=1500) + '</div>\n'
+                   '          <div class="expo__media">' + picture(base, alt, '(min-width: 1024px) 72vh, calc(100vw - 32px)', w=1200, h=1500) + '</div>\n'
                    '          <div class="expo__shade" aria-hidden="true"></div>\n'
                    '        </figure>')
     return '\n' + '\n'.join(out) + '\n'

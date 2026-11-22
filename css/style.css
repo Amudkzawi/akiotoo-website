@@ -561,7 +561,7 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
   font: 500 clamp(36px, 8.4vw, 132px)/1.02 var(--f-serif);
   letter-spacing: -.02em;
 }
-.manifest__text .w { opacity: .18; transition: opacity .35s ease; }
+.manifest__text .w { opacity: .5; transition: opacity .35s ease; } /* .5 — серый с контрастом ≥ 3:1 */
 .manifest__text .w.is-lit { opacity: 1; }
 
 /* Портфолио-выставка (тёмная) */
@@ -701,3 +701,7 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
   .contacts__info, .map { grid-column: 1 / -1; }
   .map { aspect-ratio: 4 / 3; }
 }
+
+/* цели касания ≥ 24px для текстовых ссылок в подвале и контактах */
+.footer__info a, .contacts__note a { display: inline-block; padding: 5px 0; }
+.footer__info p + p { margin-top: 2px; }
