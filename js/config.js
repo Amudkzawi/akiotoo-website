@@ -15,6 +15,9 @@ window.AKIOTOO_CONFIG = {
   phoneDisplay: '+7 705 225 30 97',
   whatsappText: 'Здравствуйте, хочу записаться на тату',
 
+  /* Куда ведут кнопки «Запись» / «Записаться»: 'telegram' или 'whatsapp' */
+  booking: 'telegram',
+
   telegram: 'https://t.me/akiotoo',
   instagram: 'https://www.instagram.com/akiotoo/',
   instagramFollowers: 4500, // число для счётчика «4 500+ подписчиков»

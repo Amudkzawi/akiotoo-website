@@ -26,6 +26,9 @@
     $$(selector).forEach(function (a) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
   }
   if (digits) setLink('[data-wa]', 'https://wa.me/' + digits + '?text=' + encodeURIComponent(cfg.whatsappText || 'Здравствуйте, хочу записаться на тату'));
+  // кнопки записи: Telegram по умолчанию, 'whatsapp' в cfg.booking — WhatsApp
+  if (cfg.booking === 'whatsapp' && digits) setLink('[data-book]', 'https://wa.me/' + digits + '?text=' + encodeURIComponent(cfg.whatsappText || ''));
+  else setLink('[data-book]', cfg.telegram);
   setLink('[data-ig]', cfg.instagram);
   setLink('[data-tg]', cfg.telegram);
   setLink('[data-sketch]', cfg.sketchInstagram);

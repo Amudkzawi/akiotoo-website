@@ -44,7 +44,7 @@ def load_config():
     cfg = {k: s(k) for k in [
         'siteUrl', 'whatsappNumber', 'phoneDisplay', 'whatsappText', 'telegram', 'instagram',
         'sketchInstagram', 'sketchHandle', 'address', 'street', 'city', 'region', 'addressNote',
-        'openingHours', 'priceRange', 'priceFrom', 'link']}
+        'openingHours', 'priceRange', 'priceFrom', 'link', 'booking']}
     cfg['lat'], cfg['lon'] = num('lat'), num('lon')
     cfg['manifest'] = boolean('manifest', True)
     cfg['works'] = re.findall(r"\{\s*id:\s*'([^']+)'\s*,\s*alt:\s*'([^']*)'\s*\}", src)
@@ -193,6 +193,9 @@ def jsonld(cfg, page_html):
 
 def links(text, cfg):
     text = set_href(text, 'data-wa', wa_url(cfg))
+    # кнопки записи — в Telegram или WhatsApp (booking в конфиге)
+    tg = cfg['booking'] != 'whatsapp' and is_set(cfg['telegram'])
+    text = set_href(text, 'data-book', cfg['telegram'] if tg else wa_url(cfg))
     if is_set(cfg['telegram']):
         text = set_href(text, 'data-tg', cfg['telegram'])
     if is_set(cfg['instagram']):

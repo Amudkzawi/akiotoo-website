@@ -54,7 +54,7 @@
   --container: 1280px;
   --pad: 16px;          /* поля контейнера */
   --gap: 12px;          /* межколоночный интервал */
-  --section: 64px;      /* отступ между секциями */
+  --section: 48px;      /* отступ между секциями */
   --radius: 4px;
   --header-h: 60px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -385,7 +385,7 @@ body.lb-open { overflow: hidden; }
 /* ---------- 5. Планшет ---------- */
 @media (min-width: 768px) {
   :root {
-    --pad: 32px; --gap: 20px; --section: 96px;
+    --pad: 32px; --gap: 20px; --section: 72px;
     --fs-body: 17px; --fs-lead: 21px; --fs-h2: 52px; --fs-h1: 64px; --fs-h3: 23px; --fs-stat: 44px;
   }
   .hero { aspect-ratio: 16 / 11; }
@@ -414,7 +414,7 @@ body.lb-open { overflow: hidden; }
 /* ---------- 6. ПК ---------- */
 @media (min-width: 1024px) {
   :root {
-    --pad: 40px; --gap: 24px; --section: 120px; --header-h: 72px;
+    --pad: 40px; --gap: 24px; --section: 88px; --header-h: 72px;
     --fs-body: 18px; --fs-lead: 22px; --fs-h2: 64px; --fs-h1: 80px; --fs-h3: 26px; --fs-stat: 56px;
   }
 
@@ -549,13 +549,9 @@ html.is-intro .intro__logo {
 html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1) .85s both; }
 @keyframes zoom-out { from { transform: scale(1.3); } to { transform: none; } }
 
-/* Плавные переходы светлое ↔ тёмное */
-.fade { height: 72px; pointer-events: none; }
-.fade--to-light { background: linear-gradient(180deg, var(--dark), var(--paper)); }
-.fade--to-dark { background: linear-gradient(180deg, var(--paper), var(--dark)); }
 
 /* Манифест */
-.manifest { padding: 40px 0 8px; }
+.manifest { padding: var(--section) 0 0; }
 .manifest[hidden] { display: none; }
 .manifest__text {
   font: 500 clamp(36px, 8.4vw, 132px)/1.02 var(--f-serif);
@@ -565,7 +561,7 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
 .manifest__text .w.is-lit { opacity: 1; }
 
 /* Портфолио-выставка (тёмная) */
-.expo { background: var(--dark); padding: 24px 0 64px; }
+.expo { background: var(--dark); padding: var(--section) 0; margin-top: var(--section); }
 .expo__head { margin-bottom: 28px; }
 .expo__head .h2 { margin-top: 10px; }
 .expo__list { display: grid; gap: 12px; padding-inline: var(--pad); }
@@ -627,9 +623,10 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
 /* Финальный экран */
 .final {
   background: var(--dark);
-  min-height: 100svh;
+  min-height: 70svh;
+  margin-top: var(--section);
   display: grid; align-items: center;
-  padding: 80px 0;
+  padding: var(--section) 0;
   text-align: center;
 }
 .final__inner { display: flex; flex-direction: column; align-items: center; }
@@ -646,8 +643,6 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
 .footer__info { font-size: 14px; color: var(--muted); line-height: 1.7; }
 
 @media (min-width: 768px) {
-  .fade { height: 160px; }
-  .manifest { padding: 80px 0 24px; }
   .expo__list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .steps { grid-template-columns: repeat(3, 1fr); border-top: 0; }
   .step { display: block; padding: 28px 24px 32px 0; border-bottom: 0; border-top: 1px solid var(--line-strong); }
@@ -659,13 +654,10 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
 }
 
 @media (min-width: 1024px) {
-  .fade { height: 30vh; }
-  .manifest { padding: 12vh 0 40px; }
   .manifest .container { max-width: none; }
 
   /* выставка: каждая работа — почти на весь экран, следующая наезжает на предыдущую */
-  .expo { padding: 10vh 0 15vh; }
-  .expo__head { margin-bottom: 8vh; }
+  .expo__head { margin-bottom: 40px; }
   .expo__list { display: block; padding: 0; }
   .expo__frame {
     position: sticky; top: var(--header-h);
@@ -675,7 +667,7 @@ html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1)
   }
   .expo__media { height: min(86%, 1100px); width: auto; aspect-ratio: 4 / 5; border-radius: 2px; }
   .expo__shade { display: block; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
-  .expo__end { align-items: center; margin-top: 10vh; }
+  .expo__end { align-items: center; margin-top: 48px; }
 
   .reviews__aside { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 40px); }
   .reviews__slider { grid-column: 6 / -1; }
