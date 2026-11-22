@@ -17,6 +17,7 @@
       root.classList.add('fx');
       var undo = [hero(gsap, ScrollTrigger, root)];
       works(gsap);
+      expo(gsap);
       about(gsap);
 
       var refresh = function () { ScrollTrigger.refresh(); };
@@ -34,17 +35,21 @@
     var heroEl = $('.hero');
     if (!heroEl) return null;
 
-    // баннер медленнее страницы
+    // баннер медленнее страницы и медленно наезжает на глаз волка, сцена темнеет
+    var heroST = function () { return { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true }; };
     $$('.hero__media[data-speed]', heroEl).forEach(function (m) {
       gsap.to(m, {
         y: function () { return heroEl.offsetHeight * (parseFloat(m.dataset.speed) || 0); },
+        scale: 1.22,
         ease: 'none',
-        scrollTrigger: { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
+        scrollTrigger: heroST()
       });
     });
+    var dim = $('.hero__dim', heroEl);
+    if (dim) gsap.to(dim, { opacity: 0.92, ease: 'power1.in', scrollTrigger: heroST() });
 
     // подпись и кнопка уходят чуть быстрее и гаснут
-    gsap.to('.hero__studio, .hero__city, .hero__bottom', {
+    gsap.to('.hero__h1, .hero__bottom', {
       y: -60, opacity: 0, ease: 'none',
       scrollTrigger: { trigger: heroEl, start: 'top top', end: '45% top', scrub: true }
     });
@@ -97,6 +102,27 @@
         yPercent: 7, scale: 1.15, ease: 'none',
         scrollTrigger: { trigger: img.closest('.work'), start: 'top bottom', end: 'bottom top', scrub: true }
       });
+    });
+  }
+
+  /* ---------- Выставка: работа наезжает (1.08 → 1), предыдущая уходит в темноту ---------- */
+  function expo(gsap) {
+    var frames = $$('.expo__frame');
+    frames.forEach(function (f, i) {
+      var img = $('img', f);
+      if (img) {
+        gsap.fromTo(img, { scale: 1.08 }, {
+          scale: 1, ease: 'none',
+          scrollTrigger: { trigger: f, start: 'top bottom', end: 'top top', scrub: true }
+        });
+      }
+      var next = frames[i + 1], shade = $('.expo__shade', f);
+      if (next && shade) {
+        gsap.fromTo(shade, { opacity: 0 }, {
+          opacity: 0.75, ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true }
+        });
+      }
     });
   }
 

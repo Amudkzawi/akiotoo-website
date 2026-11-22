@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amudkzawi.github.io/akiotoo-website/sitemap.xml

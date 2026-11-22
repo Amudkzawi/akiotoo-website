@@ -1,6 +1,7 @@
-/* AKIOTOO — единственный скрипт сайта. Без библиотек:
-   ссылки из config.js, карточки работ, лайтбокс, карта 2GIS (Leaflet грузится
-   только при подходе к карте), появление блоков и параллакс баннера на ПК. */
+/* AKIOTOO — основной скрипт (все устройства, без библиотек).
+   Ссылки из config.js, лайтбокс, карта 2GIS (Leaflet по требованию), появление блоков,
+   счётчики, манифест, слайдер отзывов, точка «отъезда» баннера.
+   Эффекты ПК (GSAP) — в js/desktop.js, грузятся только на ПК после загрузки страницы. */
 (function () {
   'use strict';
 
@@ -8,64 +9,82 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
 
-  /* ---------- Ссылки и контакты ---------- */
-  var waUrl = 'https://wa.me/' + String(cfg.whatsappNumber || '').replace(/\D/g, '') +
-    '?text=' + encodeURIComponent(cfg.whatsappText || 'Здравствуйте, хочу записаться на тату');
-
-  function setLink(selector, url) {
-    $$(selector).forEach(function (a) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
-  }
-  setLink('[data-wa]', waUrl);
-  setLink('[data-ig]', cfg.instagram || '#');
-  setLink('[data-tg]', cfg.telegram || '#');
-  setLink('[data-2gis]', (cfg.twoGis && cfg.twoGis.link) || 'https://2gis.kz/kostanay');
-  $$('[data-address]').forEach(function (el) { el.textContent = cfg.address || ''; });
-  $$('[data-address-note]').forEach(function (el) { el.textContent = cfg.addressNote || ''; });
-  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
-  /* ---------- Карточки работ ---------- */
-  var works = cfg.works || [];
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var esc = function (s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-
-  var W = 'assets/works/';
-  function full(w) { return w.id ? { avif: W + w.id + '-full.avif', webp: W + w.id + '-full.webp' } : { webp: w.src }; }
-
-  function workCard(w, i, extra, sizes) {
-    var a = document.createElement('a');
-    a.className = 'work' + (extra ? ' is-extra' : '');
-    a.href = full(w).webp;
-    a.dataset.index = i;
-    a.setAttribute('aria-label', 'Открыть: ' + (w.alt || 'работа ' + pad(i + 1)));
-    var alt = esc(w.alt);
-    if (w.id) {
-      var b = W + w.id;
-      a.innerHTML = '<picture>' +
-        '<source type="image/avif" srcset="' + b + '-600.avif 600w, ' + b + '-1200.avif 1200w" sizes="' + sizes + '">' +
-        '<img src="' + b + '-600.webp" srcset="' + b + '-600.webp 600w, ' + b + '-1200.webp 1200w" sizes="' + sizes +
-        '" width="600" height="750" alt="' + alt + '" loading="lazy" decoding="async"></picture>';
-    } else {
-      a.innerHTML = '<picture><img src="' + esc(w.src) + '" width="600" height="750" alt="' + alt + '" loading="lazy" decoding="async"></picture>';
-    }
-    return a;
-  }
-
-  var homeGrid = $('[data-works-home]');
-  if (homeGrid) {
-    var n = Math.min(cfg.homeWorks || 3, works.length);
-    var nMob = cfg.homeWorksMobile || 3;
-    works.slice(0, n).forEach(function (w, i) {
-      homeGrid.appendChild(workCard(w, i, i >= nMob, '(min-width: 1320px) 411px, 33vw'));
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
     });
   }
-  var allGrid = $('[data-works-grid]');
-  if (allGrid) works.forEach(function (w, i) {
-    allGrid.appendChild(workCard(w, i, false, '(min-width: 1320px) 302px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'));
-  });
 
-  /* ---------- Лайтбокс ---------- */
+  /* ---------- Ссылки и контакты (дублируют то, что вписал tools/build.py) ---------- */
+  var digits = String(cfg.whatsappNumber || '').replace(/\D/g, '');
+  function setLink(selector, url) {
+    if (!url) return;
+    $$(selector).forEach(function (a) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
+  }
+  if (digits) setLink('[data-wa]', 'https://wa.me/' + digits + '?text=' + encodeURIComponent(cfg.whatsappText || 'Здравствуйте, хочу записаться на тату'));
+  setLink('[data-ig]', cfg.instagram);
+  setLink('[data-tg]', cfg.telegram);
+  setLink('[data-sketch]', cfg.sketchInstagram);
+  setLink('[data-2gis]', cfg.twoGis && cfg.twoGis.link);
+  if (digits) $$('[data-phone]').forEach(function (a) { a.href = 'tel:+' + digits; });
+  if (cfg.address) $$('[data-address]').forEach(function (el) { el.textContent = cfg.address; });
+  if (cfg.addressNote) $$('[data-address-note]').forEach(function (el) { el.textContent = cfg.addressNote; });
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Точка «отъезда»/наезда баннера — глаз волка ---------- */
+  var zoom = $('.hero__zoom');
+  if (zoom) {
+    var setEye = function () {
+      var img = $('img', zoom);
+      var mobile = window.matchMedia('(max-width: 1023px)').matches;
+      var eye = (zoom.getAttribute(mobile ? 'data-eye-mobile' : 'data-eye-desktop') || '0.5,0.5').split(',').map(parseFloat);
+      var bw = zoom.offsetWidth, bh = zoom.offsetHeight;
+      var nw = img.naturalWidth || (mobile ? 800 : 1600), nh = img.naturalHeight || (mobile ? 1000 : 920);
+      var s = Math.max(bw / nw, bh / nh), rw = nw * s, rh = nh * s;
+      var pos = getComputedStyle(img).objectPosition.split(' ').map(parseFloat); // проценты
+      var x = (bw - rw) * (pos[0] / 100) + eye[0] * rw;
+      var y = (bh - rh) * (pos[1] / 100) + eye[1] * rh;
+      var media = zoom.parentElement;
+      [zoom, media].forEach(function (el) { el.style.setProperty('--eye-x', x + 'px'); el.style.setProperty('--eye-y', (y + zoom.offsetTop) + 'px'); });
+      zoom.style.setProperty('--eye-y', y + 'px');
+    };
+    setEye();
+    var heroImg = $('img', zoom);
+    if (!heroImg.complete) heroImg.addEventListener('load', setEye);
+    window.addEventListener('resize', setEye);
+  }
+
+  /* ---------- Манифест: выключатель и «загорание» слов при скролле ---------- */
+  var manifest = $('[data-block="manifest"]');
+  if (manifest && cfg.manifest === false) manifest.hidden = true;
+  var words = $('[data-words]');
+  if (words && !manifest.hidden && !reduceMotion) {
+    words.innerHTML = words.textContent.trim().split(/\s+/).map(function (w) {
+      return '<span class="w">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+    }).join(' ');
+    var ws = $$('.w', words), lit = -1, wTick = false;
+    var paint = function () {
+      wTick = false;
+      var r = words.getBoundingClientRect(), vh = window.innerHeight;
+      // от «верх текста на 85% экрана» до «низ текста на 45% экрана»
+      var p = (vh * 0.85 - r.top) / (vh * 0.4 + r.height);
+      var n = Math.max(0, Math.min(ws.length, Math.round(p * ws.length)));
+      if (n === lit) return;
+      lit = n;
+      ws.forEach(function (w, i) { w.classList.toggle('is-lit', i < n); });
+    };
+    window.addEventListener('scroll', function () { if (!wTick) { wTick = true; requestAnimationFrame(paint); } }, { passive: true });
+    paint();
+  }
+
+  /* ---------- Лайтбокс (страница «Все работы») ---------- */
+  var cards = $$('.work[data-full-webp]');
   var lb, lbImg, lbSrc, lbCount, lbIndex = 0, lastFocus = null;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var cross = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 
@@ -100,16 +119,14 @@
   }
 
   function show(i) {
-    if (!works.length) return;
-    lbIndex = (i + works.length) % works.length;
-    var w = works[lbIndex];
+    lbIndex = (i + cards.length) % cards.length;
+    var c = cards[lbIndex];
     lbImg.style.opacity = 0;
     lbImg.onload = function () { lbImg.style.opacity = 1; };
-    var f = full(w);
-    if (f.avif) lbSrc.srcset = f.avif; else lbSrc.removeAttribute('srcset');
-    lbImg.src = f.webp;
-    lbImg.alt = w.alt || '';
-    lbCount.textContent = pad(lbIndex + 1) + ' / ' + pad(works.length);
+    if (c.dataset.fullAvif) lbSrc.srcset = c.dataset.fullAvif; else lbSrc.removeAttribute('srcset');
+    lbImg.src = c.dataset.fullWebp;
+    lbImg.alt = ($('img', c) || {}).alt || '';
+    lbCount.textContent = pad(lbIndex + 1) + ' / ' + pad(cards.length);
   }
 
   function openLightbox(i) {
@@ -128,34 +145,40 @@
     if (lastFocus) lastFocus.focus();
   }
 
-  document.addEventListener('click', function (e) {
-    var card = e.target.closest && e.target.closest('.work[data-index]');
-    if (!card || e.metaKey || e.ctrlKey) return;
-    e.preventDefault();
-    openLightbox(+card.dataset.index);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (!lb || !lb.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    else if (e.key === 'ArrowRight') show(lbIndex + 1);
-    else if (e.key === 'ArrowLeft') show(lbIndex - 1);
-    else if (e.key === 'Tab') {
-      var f = $$('button', lb), first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
-  /* ---------- Карта 2GIS (Leaflet + тайлы 2GIS, грузится при подходе) ---------- */
-  function loadScript(src) {
-    return new Promise(function (res, rej) {
-      var s = document.createElement('script');
-      s.src = src; s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
+  if (cards.length) {
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        openLightbox(i);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!lb || !lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') show(lbIndex + 1);
+      else if (e.key === 'ArrowLeft') show(lbIndex - 1);
+      else if (e.key === 'Tab') {
+        var f = $$('button', lb), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 
+  /* ---------- Слайдер отзывов (нативная прокрутка со scroll-snap + кнопки) ---------- */
+  var track = $('[data-slider]');
+  if (track) {
+    $$('[data-slide]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = track.firstElementChild;
+        var step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth;
+        track.scrollBy({ left: step * parseInt(b.dataset.slide, 10), behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
+  }
+
+  /* ---------- Карта 2GIS (Leaflet + тайлы 2GIS, грузится при подходе) ---------- */
   var map = $('[data-map]');
   if (map) {
     var g = cfg.twoGis || {};
@@ -170,10 +193,7 @@
       loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js').then(function () {
         var L = window.L;
         var touch = window.matchMedia('(hover: none)').matches;
-        var m = L.map(map, {
-          center: [g.lat, g.lon], zoom: g.zoom || 17,
-          scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: !touch
-        });
+        var m = L.map(map, { center: [g.lat, g.lon], zoom: g.zoom || 17, scrollWheelZoom: false, dragging: !touch, tap: false, zoomControl: !touch });
         m.attributionControl.setPrefix(false);
         L.tileLayer('https://tile{s}.maps.2gis.com/tiles?x={x}&y={y}&z={z}&v=1', {
           subdomains: '0123', maxZoom: 18,
@@ -184,54 +204,46 @@
           .on('click', function () { window.open(g.link || 'https://2gis.kz/kostanay', '_blank', 'noopener'); });
       }).catch(function () { mapLoaded = false; });
     };
-    if ('IntersectionObserver' in window) {
-      var mio = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { loadMap(); mio.disconnect(); }
-      }, { rootMargin: '400px' });
+    if (hasIO) {
+      var mio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { loadMap(); mio.disconnect(); } }, { rootMargin: '400px' });
       mio.observe(map);
     } else loadMap();
   }
 
   /* ---------- Появление блоков: один раз, fade + 20px ---------- */
   var reveal = $$('[data-reveal]');
-  if (!reduceMotion && 'IntersectionObserver' in window) {
+  if (!reduceMotion && hasIO) {
     var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); }
-      });
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
     reveal.forEach(function (el) { rio.observe(el); });
-  } else {
-    reveal.forEach(function (el) { el.classList.add('is-in'); });
-  }
+  } else reveal.forEach(function (el) { el.classList.add('is-in'); });
 
-  /* ---------- Цифры считаются от нуля при появлении (все устройства) ---------- */
+  /* ---------- Цифры считаются от нуля при появлении ---------- */
   var nums = $$('[data-count]');
-  if (nums.length && !reduceMotion && 'IntersectionObserver' in window) {
+  var fmt = function (n) { return n >= 1000 ? n.toLocaleString('ru-RU') : String(n); };
+  if (nums.length && !reduceMotion && hasIO) {
     var countUp = function (el) {
       var end = parseInt(el.dataset.count, 10) || 0, t0 = null, dur = end > 100 ? 1800 : 1100;
       var step = function (t) {
         if (t0 === null) t0 = t;
         var p = Math.min(1, (t - t0) / dur);
-        el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     };
     var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
-      });
+      entries.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
     }, { threshold: 0.6 });
     nums.forEach(function (el) {
-      // ширина под итоговое число — чтобы «+» и подпись не прыгали
-      el.style.minWidth = el.getBoundingClientRect().width + 'px';
+      el.style.minWidth = el.getBoundingClientRect().width + 'px'; // «+» и подпись не прыгают
       el.textContent = '0';
       cio.observe(el);
     });
   }
 
-  /* ---------- Эффекты ПК: GSAP + ScrollTrigger (свои копии), грузятся после загрузки страницы ---------- */
+  /* ---------- Эффекты ПК: свои GSAP + ScrollTrigger, после загрузки страницы ---------- */
   var desk = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
   var fxStarted = false;
   function startFx() {

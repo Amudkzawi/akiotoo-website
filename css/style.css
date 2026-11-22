@@ -74,8 +74,8 @@
   color-scheme: dark;
 }
 
-/* тёмные островки: шапка, hero, подвал, лайтбокс */
-.header, .hero, .footer, .lightbox {
+/* тёмные островки: шапка, hero, выставка работ, финал, подвал, лайтбокс */
+.header, .hero, .expo, .final, .footer, .lightbox, .intro {
   --bg: var(--dark);
   --text: #f4f1ec;
   --muted: rgba(244, 241, 236, .64);
@@ -220,9 +220,11 @@ main { padding-bottom: var(--section); }
   border-radius: var(--radius);
   background: var(--dark);
 }
-.hero__media { position: absolute; inset: 0; }
+.hero__media { position: absolute; inset: 0; transform-origin: var(--eye-x, 46%) var(--eye-y, 40%); }
+.hero__zoom { position: absolute; inset: 0; transform-origin: var(--eye-x, 46%) var(--eye-y, 40%); }
 .hero__media picture, .hero__media img { width: 100%; height: 100%; }
 .hero__media img { object-fit: cover; object-position: 50% 40%; }
+.hero__dim { position: absolute; inset: 0; background: #050505; opacity: 0; pointer-events: none; }
 .hero__shade {
   position: absolute; inset: 0;
   background:
@@ -230,7 +232,8 @@ main { padding-bottom: var(--section); }
     linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 32%);
 }
 .hero__inner { position: relative; height: 100%; padding: 6% 6%; display: flex; flex-direction: column; justify-content: space-between; max-width: none; }
-.hero__title { display: flex; flex-direction: column; align-items: flex-end; font-weight: 400; }
+.hero__title { display: flex; flex-direction: column; align-items: flex-end; }
+.hero__h1 { display: flex; flex-direction: column; align-items: flex-end; font-weight: 400; font-size: inherit; line-height: 1.2; }
 .hero__logo-box { display: block; width: 100%; aspect-ratio: 700 / 180; }
 .hero__logo { display: block; }
 .hero__logo img { width: 100%; filter: drop-shadow(0 4px 20px rgba(0,0,0,.5)); }
@@ -516,6 +519,172 @@ body.lb-open { overflow: hidden; }
 .fx.has-flying-logo .header__logo img { opacity: 0; }
 .fx .work img { will-change: transform; }
 
+/* ==========================================================================
+   Кинематографичные блоки
+   ========================================================================== */
+
+/* Вход: почти чёрный экран, логотип проступает «чернилами» (~1.2 с, раз за сессию).
+   pointer-events: none — ничего не блокирует; экран гаснет к 1.45 с. */
+.intro { display: none; }
+html.is-intro .intro {
+  display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 300;
+  background: #050505;
+  pointer-events: none;
+  animation: intro-out .45s ease 1s forwards;
+}
+.intro__logo { width: min(72vw, 720px); }
+.intro__logo img { width: 100%; height: auto; }
+html.is-intro .intro__logo {
+  -webkit-mask: url(../assets/img/ink.svg) 50% 50% / 0 0 no-repeat;
+  mask: url(../assets/img/ink.svg) 50% 50% / 0 0 no-repeat;
+  animation: ink-in 1s cubic-bezier(.55, 0, .2, 1) .05s forwards, logo-out .3s ease .8s forwards;
+}
+@keyframes ink-in {
+  to { -webkit-mask-size: 360% 360%; mask-size: 360% 360%; }
+}
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+@keyframes logo-out { to { opacity: 0; } }
+/* затем баннер «отъезжает» от глаза волка */
+html.is-intro .hero__zoom { animation: zoom-out 1.8s cubic-bezier(.2, .7, .2, 1) .85s both; }
+@keyframes zoom-out { from { transform: scale(1.3); } to { transform: none; } }
+
+/* Плавные переходы светлое ↔ тёмное */
+.fade { height: 72px; pointer-events: none; }
+.fade--to-light { background: linear-gradient(180deg, var(--dark), var(--paper)); }
+.fade--to-dark { background: linear-gradient(180deg, var(--paper), var(--dark)); }
+
+/* Манифест */
+.manifest { padding: 40px 0 8px; }
+.manifest[hidden] { display: none; }
+.manifest__text {
+  font: 500 clamp(36px, 8.4vw, 132px)/1.02 var(--f-serif);
+  letter-spacing: -.02em;
+}
+.manifest__text .w { opacity: .18; transition: opacity .35s ease; }
+.manifest__text .w.is-lit { opacity: 1; }
+
+/* Портфолио-выставка (тёмная) */
+.expo { background: var(--dark); padding: 24px 0 64px; }
+.expo__head { margin-bottom: 28px; }
+.expo__head .h2 { margin-top: 10px; }
+.expo__list { display: grid; gap: 12px; padding-inline: var(--pad); }
+.expo__frame { position: relative; margin: 0; }
+.expo__media { overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 5; background: #111; }
+.expo__media picture, .expo__media img { width: 100%; height: 100%; }
+.expo__media img { object-fit: cover; }
+.expo__shade { display: none; }
+.expo__end { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 36px; }
+.sketch-link { color: var(--muted); }
+.sketch-link:hover { color: var(--text); }
+
+/* Как проходит запись */
+.steps { display: grid; gap: 0; counter-reset: none; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.step { display: grid; grid-template-columns: 56px 1fr; column-gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.step__num { grid-row: span 2; font: 500 28px/1 var(--f-serif); color: var(--muted); }
+.step__title { font: 500 clamp(30px, 4vw, 56px)/1 var(--f-serif); }
+.step__text { margin-top: 8px; color: var(--muted); }
+
+/* Отзывы */
+.reviews { row-gap: 32px; align-items: start; }
+.reviews__aside, .reviews__slider { grid-column: 1 / -1; min-width: 0; }
+.reviews__aside .h2 { margin: 10px 0 24px; }
+.ig-count { display: inline-flex; flex-direction: column; gap: 6px; }
+.ig-count__num { font: 500 clamp(56px, 7vw, 96px)/1 var(--f-serif); letter-spacing: -.02em; }
+.ig-count__label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.ig-count__label svg { width: 20px; height: 20px; }
+.ig-count__arrow { transition: transform .3s var(--ease); }
+.ig-count:hover .ig-count__arrow { transform: translateX(4px); }
+.reviews__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 72%;
+  gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.reviews__track::-webkit-scrollbar { display: none; }
+.review { margin: 0; scroll-snap-align: start; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); }
+.review img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.reviews__nav { display: flex; gap: 8px; margin-top: 16px; }
+.reviews__btn svg { width: 20px; height: 20px; }
+
+/* Вопросы */
+.faq { row-gap: 32px; }
+.faq__intro, .faq__list { grid-column: 1 / -1; }
+.faq__intro .h2 { margin: 10px 0 20px; }
+.faq__intro p + p { margin-top: 12px; }
+.faq__list { border-top: 1px solid var(--line); }
+.faq__item { border-bottom: 1px solid var(--line); }
+.faq__q {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 0; cursor: pointer; list-style: none;
+  font: 500 22px/1.25 var(--f-serif);
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q svg { width: 22px; height: 22px; flex: none; transition: transform .3s var(--ease); }
+.faq__item[open] .faq__q svg { transform: rotate(45deg); }
+.faq__q:hover { color: var(--muted); }
+.faq__a { padding: 0 0 22px; color: var(--muted); max-width: 62ch; }
+
+/* Финальный экран */
+.final {
+  background: var(--dark);
+  min-height: 100svh;
+  display: grid; align-items: center;
+  padding: 80px 0;
+  text-align: center;
+}
+.final__inner { display: flex; flex-direction: column; align-items: center; }
+.final__title { font: 500 clamp(44px, 9vw, 150px)/1 var(--f-serif); letter-spacing: -.02em; }
+.final__text { margin-top: 18px; font-size: clamp(18px, 2vw, 24px); color: var(--muted); }
+.final__btn { margin-top: 40px; }
+.final__links { display: flex; gap: 28px; margin-top: 28px; }
+.final__links .link { color: var(--muted); }
+.final__links .link:hover { color: var(--text); }
+.btn--lg { min-height: 60px; padding: 0 34px; font-size: 16px; }
+.btn--xl { min-height: 68px; padding: 0 40px; font-size: 17px; }
+.btn--xl svg { width: 24px; height: 24px; }
+
+.footer__info { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+@media (min-width: 768px) {
+  .fade { height: 160px; }
+  .manifest { padding: 80px 0 24px; }
+  .expo__list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .steps { grid-template-columns: repeat(3, 1fr); border-top: 0; }
+  .step { display: block; padding: 28px 24px 32px 0; border-bottom: 0; border-top: 1px solid var(--line-strong); }
+  .step + .step { padding-left: 24px; }
+  .step__num { display: block; margin-bottom: 28px; }
+  .reviews__track { grid-auto-columns: calc((100% - 24px) / 3); }
+  .faq__q { font-size: 24px; }
+  .final__links { gap: 36px; }
+}
+
+@media (min-width: 1024px) {
+  .fade { height: 30vh; }
+  .manifest { padding: 12vh 0 40px; }
+  .manifest .container { max-width: none; }
+
+  /* выставка: каждая работа — почти на весь экран, следующая наезжает на предыдущую */
+  .expo { padding: 10vh 0 15vh; }
+  .expo__head { margin-bottom: 8vh; }
+  .expo__list { display: block; padding: 0; }
+  .expo__frame {
+    position: sticky; top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    display: grid; place-items: center;
+    background: var(--dark);
+  }
+  .expo__media { height: min(86%, 1100px); width: auto; aspect-ratio: 4 / 5; border-radius: 2px; }
+  .expo__shade { display: block; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  .expo__end { align-items: center; margin-top: 10vh; }
+
+  .reviews__aside { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 40px); }
+  .reviews__slider { grid-column: 6 / -1; }
+  .faq__intro { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 40px); align-self: start; }
+  .faq__list { grid-column: 7 / -1; }
+  .faq__q { font-size: 26px; padding: 26px 0; }
+  .footer__info { text-align: center; }
+}
+
 /* ---------- 7. Появление блоков: fade + 20px, 0.6s, один раз ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
@@ -523,4 +692,12 @@ body.lb-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* главная заканчивается тёмным финальным экраном — без светлого зазора перед подвалом */
+.page-home main { padding-bottom: 0; }
+.about__more { margin-top: 16px; color: var(--muted); max-width: 52ch; }
+@media (max-width: 767px) {
+  .contacts__info, .map { grid-column: 1 / -1; }
+  .map { aspect-ratio: 4 / 3; }
 }
